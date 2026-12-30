@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2457d6"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>SAM ZEROX</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--blue:#2457d6;--bg:#f4f6fb;--line:#e5e9f2;--green:#12805c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#12234a,#285bd7);color:white;padding:22px max(18px,calc((100% - 1080px)/2));}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}.sub{opacity:.85;margin-top:5px;font-size:13px}
+nav{display:flex;gap:8px;max-width:1080px;margin:16px auto 0;padding:0 16px}
+nav button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+nav button{background:#e9eefc;color:#24417f}nav button.active{background:#2457d6;color:#fff}
+main{max-width:1080px;margin:20px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #1d35570a}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px;color:#344054}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d5dbe7;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+input[type=file]{padding:8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.service{border:1px solid var(--line);border-radius:12px;padding:13px}.service strong{display:block;margin-bottom:5px}.price{color:var(--green);font-weight:800}
+.btn{background:var(--blue);color:white}.btn.secondary{background:#edf1fa;color:#263b68}.btn.green{background:var(--green)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.total{font-size:23px;font-weight:800}.pill{display:inline-block;background:#edf7f2;color:#14724f;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.hidden{display:none!important}.order{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}
+.order small{color:var(--muted)}.status{font-weight:700;color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:600px){header{padding:20px 16px}nav{margin-top:12px}nav button{flex:1;padding:10px 6px;font-size:12px}.panel{padding:14px}}
+</style></head>
+<body>
+<header><div class="brand">SAM ZEROX</div><div class="sub">Online Print • Xerox • Document Services</div></header>
+<nav><button id="custTab" class="active" onclick="showTab('customer')">Customer App</button><button id="adminTab" onclick="showTab('admin')">Admin Dashboard</button></nav>
+<main>
+<section id="customer">
+<div class="panel">
+<h2>Welcome to SAM ZEROX</h2>
+<div class="hint">Order prints from home. Upload your file, choose services and submit your order. Printing starts only after shop approval.</div>
+<div class="grid">
+<div><label>Mobile number</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
+<div><label>OTP (demo)</label><div class="row"><input id="otp" inputmode="numeric" placeholder="Use 123456"><button class="btn secondary" onclick="verifyOtp()">Verify</button></div></div>
+</div><div id="otpMsg" class="hint">Demo only: enter OTP 123456. Live SMS OTP requires an SMS provider.</div>
+</div>
+<div class="panel">
+<h2>Choose a service</h2>
+<div class="grid">
+<div class="service"><strong>B&W Print</strong><span class="price">₹3 / page</span><label>Pages / copies</label><input id="bwqty" type="number" min="0" value="0" oninput="calc()"></div>
+<div class="service"><strong>A4 Colour Print</strong><span class="price">₹10 / copy</span><label>Colour copies (up to 20)</label><input id="a4c" type="number" min="0" value="0" oninput="calc()"><label>Full-colour copies (up to 20)</label><input id="a4f" type="number" min="0" value="0" oninput="calc()"><div class="hint">Full colour: ₹15 each. More than 20: regular-rate rule needs final confirmation.</div></div>
+<div class="service"><strong>A3 Colour Print</strong><span class="price">₹30 / copy</span><label>Colour copies (up to 20)</label><input id="a3c" type="number" min="0" value="0" oninput="calc()"><label>Full-colour copies (up to 20)</label><input id="a3f" type="number" min="0" value="0" oninput="calc()"><div class="hint">Full colour: ₹40 each. More than 20: regular-rate rule needs final confirmation.</div></div>
+<div class="service"><strong>A3 B&W Print</strong><span class="price">₹15 / copy</span><label>Copies</label><input id="a3bw" type="number" min="0" value="0" oninput="calc()"></div>
+<div class="service"><strong>Aadhaar Smart Card</strong><span class="price">₹130</span><label>Quantity</label><input id="aadhaar" type="number" min="0" value="0" oninput="calc()"></div>
+<div class="service"><strong>Spiral Binding</strong><span class="hint">40–60 pages ₹40 • 70–120 pages ₹50 • 130–180 pages ₹70</span><label>Binding option</label><select id="binding" onchange="calc()"><option value="0">No binding</option><option value="40">40–60 pages — ₹40</option><option value="50">70–120 pages — ₹50</option><option value="70">130–180 pages — ₹70</option></select><label>Quantity</label><input id="bindqty" type="number" min="0" value="0" oninput="calc()"></div>
+<div class="service"><strong>Passport Photo Print</strong><span class="hint">8 photos ₹60 • 32 photos ₹100</span><label>Pack</label><select id="passport"><option value="0">No passport photo</option><option value="60">8 photos — ₹60</option><option value="100">32 photos — ₹100</option></select><label>Quantity</label><input id="passqty" type="number" min="0" value="0" oninput="calc()"></div>
+<div class="service"><strong>A4 Glossy Photo Paper</strong><span class="price">₹60 / sheet</span><label>Quantity</label><input id="glossy" type="number" min="0" value="0" oninput="calc()"></div>
+</div>
+<label>Upload PDF / photo / document</label><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+<div class="hint">Demo limitation: files are selected on this device only. A live shared order system needs secure cloud file storage.</div>
+</div>
+<div class="panel">
+<h2>Pickup or delivery</h2>
+<div class="grid">
+<div><label>Fulfilment</label><select id="fulfil" onchange="deliveryChanged()"><option value="pickup">Shop pickup — Free</option><option value="delivery">Home delivery</option></select></div>
+<div><label>Delivery distance from shop (km)</label><input id="distance" type="number" min="0" step="0.1" value="1" oninput="calc()"><div class="hint">Demo estimate only. Live app should calculate route distance using Maps.</div></div>
+<div><label>Delivery address</label><textarea id="address" rows="2" placeholder="Enter full delivery address"></textarea></div>
+</div>
+<div class="row" style="margin-top:15px"><div><div class="hint">Estimated total</div><div class="total" id="total">₹0</div><div class="hint" id="deliveryNote">Shop pickup selected</div></div><button class="btn green" onclick="placeOrder()">Submit order</button></div>
+<div class="hint" style="margin-top:10px">UPI ID: <span id='upiDisplay'>6353247369@ybl</span> • WhatsApp: <span id='waDisplay'>9408293887</span></div>
+</div>
+</section>
+<section id="admin" class="hidden">
+<div class="panel">
+<h2>Admin Dashboard</h2><div class="hint">Demo dashboard for this browser only. Demo PIN: 1234. Live admin access must be protected by real authentication.</div>
+<div class="row"><input id="pin" type="password" placeholder="Admin PIN"><button class="btn" onclick="adminLogin()">Unlock dashboard</button></div><div id="adminMsg" class="hint"></div>
+</div>
+
+<div id="settingsArea" class="panel hidden">
+<h2>Admin Settings — Edit Everything</h2>
+<div class="hint">Changes save in this browser on this device. For live customer-wide updates, connect the online backend.</div>
+<div class="grid">
+<div><label>WhatsApp number</label><input id="setWhatsApp" value="9408293887"></div>
+<div><label>UPI ID</label><input id="setUpi" value="6353247369@ybl"></div>
+<div><label>Payment display name</label><input id="setPayName" value="SAM ZEROX"></div>
+<div><label>Shop address</label><input id="setAddress" value="10, Hari Krupa Complex, Vatva Road, Isanpur, Ahmedabad"></div>
+<div><label>B&W print ₹ / page</label><input id="setBw" type="number" value="3"></div>
+<div><label>A4 colour ₹</label><input id="setA4c" type="number" value="10"></div>
+<div><label>A4 full colour ₹</label><input id="setA4f" type="number" value="15"></div>
+<div><label>A3 colour ₹</label><input id="setA3c" type="number" value="30"></div>
+<div><label>A3 full colour ₹</label><input id="setA3f" type="number" value="40"></div>
+<div><label>A3 B&W ₹</label><input id="setA3bw" type="number" value="15"></div>
+<div><label>Aadhaar Smart Card ₹</label><input id="setAadhaar" type="number" value="130"></div>
+<div><label>A4 glossy photo ₹</label><input id="setGlossy" type="number" value="60"></div>
+<div><label>Passport 8 photos ₹</label><input id="setPass8" type="number" value="60"></div>
+<div><label>Passport 32 photos ₹</label><input id="setPass32" type="number" value="100"></div>
+<div><label>Spiral 40–60 pages ₹</label><input id="setBind40" type="number" value="40"></div>
+<div><label>Spiral 70–120 pages ₹</label><input id="setBind70" type="number" value="50"></div>
+<div><label>Spiral 130–180 pages ₹</label><input id="setBind130" type="number" value="70"></div>
+<div><label>Delivery charge up to 3 km ₹</label><input id="setDeliveryBase" type="number" value="40"></div>
+<div><label>Extra per km after 3 km ₹</label><input id="setExtraKm" type="number" value="15"></div>
+<div><label>Free delivery radius (km)</label><input id="setFreeKm" type="number" value="3"></div>
+<div><label>Free delivery B&W copies (more than)</label><input id="setFreeBw" type="number" value="100"></div>
+<div><label>Free delivery colour copies (more than)</label><input id="setFreeColour" type="number" value="20"></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn green" onclick="saveSettings()">Save settings</button><button class="btn secondary" onclick="loadSettings()">Reset form from saved settings</button></div>
+<div id="settingsMsg" class="hint"></div>
+</div>
+<div id="adminArea" class="panel hidden"><div class="row"><h2 style="flex:2">Incoming orders</h2><button class="btn secondary" onclick="toggleSettings()">Settings</button><button class="btn secondary" onclick="renderOrders()">Refresh</button></div><div id="orders"></div></div>
+</section>
+</main><footer>SAM ZEROX • 10, Hari Krupa Complex, Vatva Road, Isanpur, Ahmedabad<br>Prototype only — connect backend, SMS OTP and verified UPI gateway before public launch.</footer>
+<script>
+let verified=false, adminUnlocked=false;
+const $=id=>document.getElementById(id);
+function showTab(which){$('customer').classList.toggle('hidden',which!=='customer');$('admin').classList.toggle('hidden',which!=='admin');$('custTab').classList.toggle('active',which==='customer');$('adminTab').classList.toggle('active',which==='admin');if(which==='admin')renderOrders();}
+function verifyOtp(){if($('mobile').value.length===10 && $('otp').value==='123456'){verified=true;$('otpMsg').textContent='Demo OTP verified.';}else{$('otpMsg').textContent='Enter a 10-digit number and demo OTP 123456.';}}
+function n(id){return Math.max(0,Number($(id).value)||0)}
+function getSettings(){try{return {...defaultSettings,...JSON.parse(localStorage.getItem('sam_settings')||'{}')}}catch(e){return {...defaultSettings}}}
+const defaultSettings={whatsapp:'9408293887',upi:'6353247369@ybl',payName:'SAM ZEROX',address:'10, Hari Krupa Complex, Vatva Road, Isanpur, Ahmedabad',bw:3,a4c:10,a4f:15,a3c:30,a3f:40,a3bw:15,aadhaar:130,glossy:60,pass8:60,pass32:100,bind40:40,bind70:50,bind130:70,deliveryBase:40,extraKm:15,freeKm:3,freeBw:100,freeColour:20};
+function subtotal(){let s=getSettings();return n('bwqty')*s.bw+n('a4c')*s.a4c+n('a4f')*s.a4f+n('a3c')*s.a3c+n('a3f')*s.a3f+n('a3bw')*s.a3bw+n('aadhaar')*s.aadhaar+Number($('binding').value)*n('bindqty')+Number($('passport').value)*n('passqty')+n('glossy')*s.glossy}
+function calc(){
+ let s=subtotal(),d=0,note='Shop pickup selected';
+ if($('fulfil').value==='delivery'){
+  let s=getSettings(),km=n('distance'),colour=n('a4c')+n('a4f')+n('a3c')+n('a3f'),free=(n('bwqty')>s.freeBw)||(colour>s.freeColour);
+  d=free?Math.max(0,km-s.freeKm)*s.extraKm:(km<=s.freeKm?s.deliveryBase:s.deliveryBase+(km-s.freeKm)*s.extraKm);
+  note=free?'Bulk offer: first '+s.freeKm+' km free; extra distance ₹'+s.extraKm+'/km':'Delivery: ₹'+s.deliveryBase+' up to '+s.freeKm+' km, then ₹'+s.extraKm+'/km';
+ }
+ $('total').textContent='₹'+(s+d);$('deliveryNote').textContent=note+' • Delivery ₹'+d;
+}
+function deliveryChanged(){calc()}
+function getOrders(){try{return JSON.parse(localStorage.getItem('sam_orders')||'[]')}catch(e){return []}}
+function saveOrders(a){localStorage.setItem('sam_orders',JSON.stringify(a))}
+function placeOrder(){
+ if(!verified){alert('Please verify your mobile number first (demo OTP 123456).');return}
+ let files=[...$('files').files].map(f=>f.name);
+ if(!files.length){alert('Please select at least one file.');return}
+ if($('fulfil').value==='delivery'&&!$('address').value.trim()){alert('Please enter delivery address.');return}
+ let order={id:'SZ'+Date.now().toString().slice(-7),mobile:$('mobile').value,files,items:{bw:n('bwqty'),a4c:n('a4c'),a4f:n('a4f'),a3c:n('a3c'),a3f:n('a3f'),a3bw:n('a3bw'),aadhaar:n('aadhaar'),binding:n('binding')+' x '+n('bindqty'),passport:n('passport')+' x '+n('passqty'),glossy:n('glossy')},fulfil:$('fulfil').value,address:$('address').value,distance:n('distance'),total:$('total').textContent,status:'Received',created:new Date().toLocaleString()};
+ let a=getOrders();a.unshift(order);saveOrders(a);
+ let s=getSettings(),upi='upi://pay?pa='+encodeURIComponent(s.upi)+'&pn='+encodeURIComponent(s.payName)+'&am='+encodeURIComponent(String(Number(String(order.total).replace('₹',''))))+'&cu=INR&tn='+encodeURIComponent('SAM ZEROX '+order.id);
+ alert('Demo order created: '+order.id+'. Next, payment app may open. This prototype cannot verify payment automatically.');
+ window.location.href=upi;
+}
+function adminLogin(){if($('pin').value==='1234'){adminUnlocked=true;$('adminArea').classList.remove('hidden');$('adminMsg').textContent='Demo dashboard unlocked.';renderOrders()}else $('adminMsg').textContent='Incorrect demo PIN.'}
+function renderOrders(){
+ if(!adminUnlocked){$('orders').innerHTML='<div class="hint">Unlock with demo PIN 1234 to view orders saved in this browser.</div>';return}
+ let a=getOrders();$('orders').innerHTML=a.length?'':'<div class="hint">No orders yet in this browser.</div>';
+ a.forEach((o,i)=>{let div=document.createElement('div');div.className='order';div.innerHTML=`<div class="row"><strong>${o.id}</strong><span class="status">${o.status}</span></div><small>${o.created} • ${o.mobile} • ${o.fulfil}</small><p><b>Total: ${o.total}</b></p><p>Files: ${o.files.join(', ')}</p><p>Address: ${o.address||'Shop pickup'}</p><p class="hint">Items: ${Object.entries(o.items).filter(([k,v])=>v!==0&&v!=='0 x 0').map(([k,v])=>k+': '+v).join(' • ')}</p><div class="row"><button class="btn secondary" onclick="setStatus(${i},'Accepted')">Accept</button><button class="btn secondary" onclick="setStatus(${i},'Printing')">Printing</button><button class="btn green" onclick="setStatus(${i},'Ready')">Ready</button><button class="btn secondary" onclick="setStatus(${i},'Delivered')">Delivered</button></div>`;$('orders').appendChild(div)})
+}
+function setStatus(i,s){let a=getOrders();a[i].status=s;saveOrders(a);renderOrders()}
+
+function toggleSettings(){let el=$('settingsArea');el.classList.toggle('hidden');if(!el.classList.contains('hidden'))loadSettings()}
+function loadSettings(){
+ let s=getSettings(),map={setWhatsApp:'whatsapp',setUpi:'upi',setPayName:'payName',setAddress:'address',setBw:'bw',setA4c:'a4c',setA4f:'a4f',setA3c:'a3c',setA3f:'a3f',setA3bw:'a3bw',setAadhaar:'aadhaar',setGlossy:'glossy',setPass8:'pass8',setPass32:'pass32',setBind40:'bind40',setBind70:'bind70',setBind130:'bind130',setDeliveryBase:'deliveryBase',setExtraKm:'extraKm',setFreeKm:'freeKm',setFreeBw:'freeBw',setFreeColour:'freeColour'};
+ Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=s[k]});
+}
+function saveSettings(){
+ let map={setWhatsApp:'whatsapp',setUpi:'upi',setPayName:'payName',setAddress:'address',setBw:'bw',setA4c:'a4c',setA4f:'a4f',setA3c:'a3c',setA3f:'a3f',setA3bw:'a3bw',setAadhaar:'aadhaar',setGlossy:'glossy',setPass8:'pass8',setPass32:'pass32',setBind40:'bind40',setBind70:'bind70',setBind130:'bind130',setDeliveryBase:'deliveryBase',setExtraKm:'extraKm',setFreeKm:'freeKm',setFreeBw:'freeBw',setFreeColour:'freeColour'};
+ let s={};Object.entries(map).forEach(([id,k])=>{s[k]=['whatsapp','upi','payName','address'].includes(k)?$(id).value:Number($(id).value)});
+ localStorage.setItem('sam_settings',JSON.stringify(s));
+ if($('upiDisplay'))$('upiDisplay').textContent=s.upi;if($('waDisplay'))$('waDisplay').textContent=s.whatsapp;
+ $('settingsMsg').textContent='Settings saved on this device.';calc();
+}
+
+if(localStorage.getItem('sam_settings')){let ss=getSettings();if($('upiDisplay'))$('upiDisplay').textContent=ss.upi;if($('waDisplay'))$('waDisplay').textContent=ss.whatsapp;}
+calc();
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
